@@ -38,7 +38,7 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
 .nav-links a { padding: .55rem 0; white-space: nowrap; }
 .nav-links a:hover, .nav-links a[aria-current] { color: var(--accent); }
 .nav-links a[aria-current] { text-decoration: underline; text-underline-offset: .4em; }
-.hero { display: grid; grid-template-columns: .95fr 1.05fr; align-items: center; gap: clamp(26px, 6vw, 90px); padding: clamp(56px, 8vw, 112px) 0; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); align-items: center; gap: clamp(26px, 6vw, 90px); padding: clamp(44px, 7vw, 94px) 0; }
 .kicker { font: 650 .72rem/1.55 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: #405b48; }
 .hero .kicker { color: var(--accent); }
 .hero h1 { font-size: clamp(4.2rem, 8.5vw, 9rem); line-height: .87; margin: 19px 0; }
@@ -52,14 +52,13 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
 .hero-link { color: var(--white); }
 .text-link { color: var(--link); }
 .text-link:hover { color: #99400f; }
-.drawing { background-color: #e8eddf; background-image: linear-gradient(#43533b16 1px, transparent 1px), linear-gradient(90deg, #43533b16 1px, transparent 1px); background-size: 23px 23px; }
-.drawing img { mix-blend-mode: multiply; }
-.hero-project { display: block; text-decoration: none; }
-.hero-art { position: relative; min-height: 250px; aspect-ratio: 1.42; display: grid; place-items: center; padding: 11%; }
-.hero-art::before { content: ""; position: absolute; inset: 5%; border: 1px solid #41533b66; pointer-events: none; }
-.hero-art .kicker { position: absolute; top: 8%; left: 8%; color: #405b48; }
-.hero-project figcaption { display: flex; justify-content: space-between; padding-top: 10px; color: var(--pale); font-size: .87rem; }
-.hero-project:hover figcaption { color: var(--accent); }
+.photo-slot { max-width: 480px; aspect-ratio: 16 / 9; margin: 1rem 0 0; background: #e9ecdf; border: 1px solid var(--rule); }
+.photo-slot img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.photo-slot.empty-photo { display: grid; place-items: center; border-style: dashed; }
+.photo-slot.empty-photo > span { color: var(--muted); font: .75rem var(--mono); letter-spacing: .075em; text-transform: uppercase; }
+.portrait { width: min(100%, 360px); margin: 0; justify-self: center; aspect-ratio: 4 / 5; background: #23302a; border-color: #ffffff4a; }
+.portrait img { object-fit: cover; object-position: center 35%; }
+.portrait.empty-photo > span { color: var(--pale); }
 .section-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .5rem 1.25rem; margin-bottom: 23px; }
 .page-head p:not(.kicker) { color: var(--muted); font-size: 1.15rem; max-width: 42rem; }
 .page-head { padding-block: clamp(46px, 8vw, 100px) clamp(28px, 5vw, 63px); }
@@ -73,7 +72,6 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
 .archive-notes { grid-column: 2; margin-top: 0; color: var(--ink); }
 .archive-notes li { padding-block: .25rem; }
 .archive-notes span { color: var(--muted); margin-inline-start: .35rem; }
-.home-projects { padding-top: 28px; }
 .about-copy { max-width: 44rem; font-size: clamp(1.1rem, 2.1vw, 1.34rem); color: var(--muted); }
 .about-copy p + p { margin-top: .75rem; }
 .case { padding-block: clamp(32px, 5.5vw, 76px); }
@@ -98,7 +96,6 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
 @media (max-width: 800px) {
   .wrap { width: calc(100% - 52px); }
   .hero { gap: 28px; }
-  .hero-art { min-height: 210px; }
 }
 @media (max-width: 600px) {
   .wrap { width: calc(100% - 34px); }
@@ -108,7 +105,8 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
   .nav-links { gap: 0 .65rem; flex-wrap: wrap; font-size: .8rem; }
   .nav-links a { padding: .3rem 0; }
   .hero, .cv-grid, .project-group, .school-leadership { grid-template-columns: 1fr; }
-  .hero { padding-block: 45px; }
+  .hero { padding-block: 42px; }
+  .portrait { justify-self: start; width: min(100%, 275px); }
   .hero h1 { font-size: clamp(4rem, 16vw, 6.7rem); }
   .archive-notes { grid-column: 1; }
 }
@@ -129,3 +127,30 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
 .cv-block h2 { font-size: clamp(1.45rem, 2.5vw, 2rem); }
 .honors { margin: 0; padding-left: 1.15rem; color: var(--muted); }
 .honors li + li { margin-top: .3rem; }
+
+.personal-section, .online { margin-top: clamp(30px, 6vw, 64px); padding-top: 22px; border-top: 1px solid var(--rule); }
+.personal-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .8fr); gap: 16px 32px; align-items: start; }
+.personal-section p { max-width: 38rem; margin-top: .55rem; color: var(--muted); }
+.personal-section .photo-slot { margin-top: 0; }
+.online { scroll-margin-top: 18px; }
+.online-grid { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 22px 35px; margin-top: 24px; }
+.social-list { list-style: none; margin: .45rem 0 0; padding: 0; }
+.other-links { margin-top: 14px; }
+.empty-note { color: var(--muted); margin-top: .6rem; }
+.instagram-scroll { width: 100%; height: 405px; overflow-y: auto; padding: 12px; border: 1px solid var(--rule); background: #e9ecdf; }
+.instagram-scroll:focus-visible { outline: 3px solid #9a3e14; outline-offset: 3px; }
+.instagram-scroll blockquote { min-width: 0 !important; max-width: 100% !important; margin: 0 auto 12px !important; padding: .65rem; background: var(--paper); }
+.instagram-scroll iframe { display: block; min-width: 0 !important; max-width: 100% !important; margin-inline: auto !important; }
+.empty-feed { display: grid; place-items: center; margin-top: .55rem; border-style: dashed; color: var(--muted); text-align: center; }
+.journal-post { border-block-start: 1px solid var(--rule); padding: 15px 0; max-width: 46rem; }
+.journal-post summary { font-weight: 700; cursor: pointer; }
+.journal-post time { margin-inline-start: .5rem; color: var(--muted); font-weight: 400; }
+.journal-post p { margin: .7rem 0 0; }
+@media (max-width: 650px) {
+  .personal-section, .online-grid { grid-template-columns: 1fr; }
+  .instagram-scroll { height: 340px; }
+}
+.embed-note { color: var(--muted); font-size: .86rem; }
+.instagram-embed { margin-top: .55rem; }
+.instagram-embed summary { color: var(--link); cursor: pointer; font-size: .91rem; font-weight: 700; padding: .45rem 0; }
+.instagram-embed .instagram-scroll { margin-top: .5rem; }
