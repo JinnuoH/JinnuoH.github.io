@@ -1,4 +1,4 @@
-const instagram = document.getElementById("instagram");
+const instagram = document.querySelector(".instagram-inline");
 const youtube = document.getElementById("youtube");
 
 function loadOnOpen(card, load) {
