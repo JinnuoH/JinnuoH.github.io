@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="A PLA bridge designed around a 50 g mass target. After a lock came free during testing, I used what I saw and what the slicer showed to revisit joint retention and printability.">
+<meta name="description" content="I reviewed how a joint failed in the practice test and compared print setups to inform the redesign.">
 <meta name="theme-color" content="#14201d">
 <title>3D-printed truss bridge | Jinnuo Huang</title>
 <link rel="stylesheet" href="../assets/site.css">
@@ -19,32 +19,10 @@
 <main id="main" tabindex="-1">
 <article class="wrap case">
   <div class="case-inner">
-    <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html">Work</a></li><li aria-current="page">3D-printed truss bridge</li></ol></nav>
-    <header class="case-head">
-      <p class="kicker">USC · AME 101 · Team project</p>
-      <h1>3D-printed truss bridge</h1>
-      <p class="intro">A PLA bridge designed around a 50 g mass target. After a lock came free during testing, I used what I saw and what the slicer showed to revisit joint retention and printability.</p>
-      <dl class="case-facts">
-        <div><dt>My role</dt><dd>Practice-test observation, slicer comparisons, and design decisions with Group 2.</dd></div>
-        <div><dt>Project status</dt><dd>The 194.4 N test result belongs to the practice version. The 48.99 g figure is the revised design’s CAD mass estimate.</dd></div>
-      </dl>
-      <dl class="metrics"><div><dt>V4.3.1 practice peak force</dt><dd>194.4 N</dd></div><div><dt>V9.1 estimated solid CAD mass</dt><dd>48.99 g</dd></div></dl>
-    </header>
+    <nav class="crumb" aria-label="Breadcrumb"><ol><li><a href="../index.html">Home</a></li><li><a href="index.html#ame-101">AME 101</a></li><li aria-current="page">3D-printed truss bridge</li></ol></nav>
+    <header class="case-head"><h1>3D-printed truss bridge</h1><p class="intro">I reviewed how a joint failed in the practice test and compared print setups to inform the redesign.</p></header>
+    <div class="prose"><p>The practice bridge reached 194.4 N. The revised design’s 48.99 g mass is a CAD estimate.</p><figure class="detail-figure"><img src="../assets/bridge-joint.webp" alt="Section view showing the loading cradle tab and side-panel slot"><figcaption>V9.1 joint section.</figcaption></figure></div>
   </div>
-  <figure class="cover drawing"><img src="../assets/bridge-assembly.webp" alt="Four-part CAD assembly with blue side frames, a green roof frame, and an orange loading cradle" loading="eager"></figure>
-  <div class="case-inner prose"><p>Our AME 101 team designed a multipart PLA bridge for a 228.6 mm test span. The structure had to fit a prescribed envelope, make room for a passage gauge, and carry load through a central steel plate.</p>
-<h2>What I observed</h2>
-<p>During our V4.3.1 practice test, the lower side panels moved inward and the right end lock came out. The bridge reached 194.434 N at 2.343 mm of machine travel. The same assembly reached 143.531 N on the repeat test after the first run left residual deformation. The machine recorded crosshead travel. We did not isolate bridge deflection or time the first joint movement against the force trace.</p>
-<h2>What I changed</h2>
-<figure class="detail-figure"><img src="../assets/bridge-joint.webp" alt="Cross section comparing a bridge end tab before and after seating in the side panel" loading="lazy"><figcaption>V9.1 joint section showing the cradle tab seated in the side-panel slot.</figcaption></figure>
-<p>I raised concerns about joint fit and whether the loading plate would stay seated as the sides moved. I also sliced the V8.2 diagonal layout with supports on and off. Bambu Studio estimated 50.47 g with supports and 47.97 g without them. A G-code review I requested found two unsupported extrusion runs of 68.8 mm and 48.7 mm over hollow posts. With one full print remaining, I selected solid rectangular members for V9 and chose to retain the V9 connection in the documented V9.1 revision.</p>
-<figure class="detail-figure"><img src="../assets/bridge-print-layout.webp" alt="CAD view of the four bridge components arranged diagonally on a 256 millimeter print bed" loading="lazy"><figcaption>Diagonal print layout from the Group 2 V9.1 design report.</figcaption></figure>
-<h2>What the numbers represent</h2>
-<p>The 48.99 g figure for V9.1 is a CAD estimate based on solid volume and a PLA density of 1.26 g/cm³. The peak forces above came from the earlier physical practice bridge. I used AI assistance to generate and screen candidate geometry. The contributions described here are my observations, slicer comparisons, and design decisions.</p></div>
-  <nav class="case-inner related" aria-label="Related projects">
-    <a class="text-link" href="index.html">Back to work<span aria-hidden="true">↗</span></a>
-    <div><a class="text-link" href="stick-bot.html">Stick-Bot ramp robot<span aria-hidden="true">↗</span></a><a class="text-link" href="suspension-sensor-mount.html">Suspension sensor mount<span aria-hidden="true">↗</span></a><a class="text-link" href="solar-storage.html">Storing energy from the sun<span aria-hidden="true">↗</span></a></div>
-  </nav>
 </article>
 </main>
 <footer class="site-footer">
