@@ -1,3 +1,15 @@
+const cards = [...document.querySelectorAll(".online-grid > details")];
+if (cards.length && !("name" in HTMLDetailsElement.prototype)) {
+  for (const card of cards) {
+    card.addEventListener("toggle", () => {
+      if (!card.open) return;
+      for (const other of cards) {
+        if (other !== card) other.open = false;
+      }
+    });
+  }
+}
+
 const instagram = document.querySelector(".instagram-inline");
 const youtube = document.getElementById("youtube");
 
