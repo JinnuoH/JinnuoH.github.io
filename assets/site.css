@@ -289,6 +289,7 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
   gap: clamp(.85rem, 1.8vw, 1.25rem);
   align-items: start;
   margin-block: 1.25rem .85rem;
+  reading-flow: grid-rows;
 }
 .online-copy { max-width: 62ch; margin-block: .8rem; color: var(--muted); overflow-wrap: anywhere; }
 .online-links { display: flex; flex-wrap: wrap; gap: .25rem 1.3rem; padding: 0; margin: 0; list-style: none; }
@@ -303,6 +304,7 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
   border: 1px solid var(--rule);
   border-radius: 15px;
   background: #fcfaf4;
+  transform-origin: top left;
 }
 #youtube { --art-base: #eee5d3; --art-accent: #80583b; }
 #instagram { --art-base: #eddfdc; --art-accent: #82494d; }
@@ -338,18 +340,6 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
   background: var(--art-base);
   color: var(--art-accent);
 }
-.media-art > * { grid-area: 1 / 1; }
-.media-avatar {
-  inline-size: 82%;
-  block-size: auto;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  object-fit: cover;
-  visibility: hidden;
-  opacity: 0;
-}
-.has-avatar[open] .media-avatar { visibility: visible; opacity: 1; }
-.has-avatar[open] .media-mark { visibility: hidden; opacity: 0; }
 .media-mark { font-size: clamp(1.25rem, 2.8vw, 1.6rem); line-height: 1; }
 #youtube .media-mark {
   display: grid;
@@ -440,6 +430,17 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
   padding: var(--card-padding);
   border-top: 1px solid var(--rule);
 }
+.media-profile { display: flex; align-items: flex-start; gap: clamp(.75rem, 2vw, 1.3rem); }
+.media-profile-copy { min-width: 0; }
+.media-avatar {
+  flex: none;
+  width: clamp(44px, 7vw, 80px);
+  height: auto;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  object-fit: cover;
+}
 .media-content .online-copy { margin: 0; font-size: .95rem; }
 .media-content .online-links { display: grid; gap: 0; }
 .media-feature { min-inline-size: 0; }
@@ -470,6 +471,23 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
 @media (max-width: 789px) {
   .online-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+@media (width > 650px) {
+  .online-grid:has(> .media-card[open]) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .online-grid > .media-card[open] { grid-column: 1 / -1; order: -1; z-index: 1; }
+  .media-card[open] .media-summary {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    grid-template-rows: auto;
+    align-items: center;
+  }
+  .media-card[open] .media-prompt { grid-column: 3; }
+}
+@media (min-width: 790px) {
+  .media-content:has(> .media-feature) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 1.5rem;
+  }
+}
 @media (max-width: 650px) {
   .online-grid { grid-template-columns: minmax(0, 1fr); }
 }
@@ -487,7 +505,6 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
 @media (prefers-reduced-motion: no-preference) {
   .media-card { transition: border-color 200ms ease, box-shadow 200ms ease; }
   .media-art, .media-toggle-icon::after, .media-content .link-arrow { transition: transform 220ms ease; }
-  .media-art > * { transition: opacity 175ms ease, visibility 175ms; }
   .media-prompt, .instagram-inline summary {
     transition: background-color 180ms ease, border-color 180ms ease, transform 180ms ease;
   }
@@ -498,17 +515,19 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
     .media-summary:hover .media-art { transform: translateY(-2px) scale(1.04); }
     .media-content .text-link:hover .link-arrow { transform: translate(.14em, -.12em); }
   }
-  @supports selector(::details-content) {
-    .media-card::details-content {
-      display: grid;
-      grid-template-rows: 0fr;
-      content-visibility: visible;
-      overflow: clip;
-      transition: grid-template-rows 270ms ease;
+  @media (max-width: 650px) {
+    @supports selector(::details-content) {
+      .media-card::details-content {
+        display: grid;
+        grid-template-rows: 0fr;
+        content-visibility: visible;
+        overflow: clip;
+        transition: grid-template-rows 270ms ease;
+      }
+      .media-card[open]::details-content { grid-template-rows: 1fr; }
+      .media-body { min-block-size: 0; overflow: clip; visibility: hidden; transition: visibility 270ms; }
+      .media-card[open] .media-body { visibility: visible; }
     }
-    .media-card[open]::details-content { grid-template-rows: 1fr; }
-    .media-body { min-block-size: 0; overflow: clip; visibility: hidden; transition: visibility 270ms; }
-    .media-card[open] .media-body { visibility: visible; }
   }
 }
 @keyframes reveal-media {
