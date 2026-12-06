@@ -283,6 +283,7 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
 }
 .online-heading { display: grid; gap: .5rem; }
 .online-heading .online-copy { margin: 0; }
+.online { container: profiles / inline-size; }
 .online-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -305,6 +306,7 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
   border-radius: 15px;
   background: #fcfaf4;
   transform-origin: top left;
+  container: profile-card / inline-size;
 }
 #youtube { --art-base: #eee5d3; --art-accent: #80583b; }
 #instagram { --art-base: #eddfdc; --art-accent: #82494d; }
@@ -481,7 +483,22 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
   }
   .media-card[open] .media-prompt { grid-column: 3; }
 }
-@media (min-width: 790px) {
+@media (min-height: 500px) {
+  @container profiles (min-width: 56rem) {
+    .online-grid:has(> .media-card[open]) {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      grid-template-rows: auto 1fr;
+    }
+    .online-grid > .media-card[open] { grid-area: 1 / 1 / span 2; }
+    .online-grid:has(> .media-card[open]) > .media-card:not([open]) { grid-column: 2; }
+    .online-grid:has(> .media-card[open]) > .media-card:not([open]) .media-summary {
+      grid-template-rows: auto auto;
+      gap: .35rem .7rem;
+      padding: .85rem;
+    }
+  }
+}
+@container profile-card (min-width: 44rem) {
   .media-content:has(> .media-feature) {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: start;
