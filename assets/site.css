@@ -15,6 +15,7 @@
 }
 * { box-sizing: border-box; }
 html { scroll-padding-top: 88px; scrollbar-gutter: stable; }
+html:has(.online-grid) { overflow-anchor: none; }
 html.drawer-open, html.drawer-open body { overflow: hidden; }
 body { margin: 0; min-height: 100vh; display: flex; flex-direction: column; color: var(--ink); background: var(--paper); font: 16px/1.58 var(--sans); }
 main { flex: 1 0 auto; padding-block-end: clamp(56px, 8.5vw, 118px); }

@@ -1,11 +1,32 @@
 const wideProfiles = matchMedia("(width > 650px)");
 const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const cardAnimations = new WeakMap();
+let scrollSection;
+
+function reserveScrollSpace(section, limit = Infinity) {
+  const page = document.scrollingElement;
+  if (!page.scrollTop) {
+    section.style.minBlockSize = "";
+    return;
+  }
+
+  // Keep enough document below the viewport to avoid a jump when a card shrinks.
+  const roomBelow = Math.max(0, page.scrollHeight - page.clientHeight - page.scrollTop);
+  const minimum = Math.max(0, Math.min(limit, Math.ceil(section.getBoundingClientRect().height - roomBelow)));
+  section.style.minBlockSize = minimum ? `${minimum}px` : "";
+}
+
+window.addEventListener("scroll", () => {
+  if (!scrollSection?.isConnected || !scrollSection.style.minBlockSize) return;
+  reserveScrollSpace(scrollSection, parseFloat(scrollSection.style.minBlockSize));
+}, { passive: true });
 
 document.addEventListener("click", event => {
-  const summary = event.target.closest(".online-grid > .media-card > .media-summary");
+  const summary = event.target.closest(".online details > summary");
   if (!summary || event.defaultPrevented || event.button !== 0) return;
-  if (!wideProfiles.matches || reduceMotion.matches || !summary.animate) return;
+  scrollSection = summary.closest(".online");
+  reserveScrollSpace(scrollSection);
+  if (!summary.classList.contains("media-summary") || !wideProfiles.matches || reduceMotion.matches || !summary.animate) return;
 
   event.preventDefault();
   const card = summary.parentElement;
@@ -38,14 +59,6 @@ let instagramLoaded = false;
 document.addEventListener("toggle", event => {
   const card = event.target;
   if (!(card instanceof HTMLDetailsElement) || !card.open) return;
-
-  if (card.matches(".media-card")) {
-    const target = wideProfiles.matches ? card.parentElement : card.querySelector(".media-summary");
-    const headerBottom = document.querySelector(".masthead")?.getBoundingClientRect().bottom ?? 0;
-    if (target.getBoundingClientRect().top < headerBottom) {
-      target.scrollIntoView({ block: "start" });
-    }
-  }
 
   if (card.matches(".instagram-inline") && !instagramLoaded && card.querySelector(".instagram-media")) {
     instagramLoaded = true;
