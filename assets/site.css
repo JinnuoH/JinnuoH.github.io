@@ -65,14 +65,8 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
 .photo-slot img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .portrait { width: min(100%, 360px); margin: 0; justify-self: center; aspect-ratio: 4 / 5; background: #23302a; border-color: #ffffff4a; }
 .portrait img { object-fit: cover; object-position: center 35%; }
-.hero-feature { display: block; align-self: center; overflow: hidden; border: 1px solid #ffffff33; border-radius: 12px; background: #1d2b25; text-decoration: none; }
-.hero-feature img { width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: contain; padding: clamp(12px, 3vw, 38px); background: white; }
-.hero-feature-caption { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: clamp(.85rem, 2vw, 1.4rem); }
-.hero-feature-caption strong, .hero-feature-caption small { display: block; }
-.hero-feature-caption strong { line-height: 1.3; }
-.hero-feature-caption small { margin-top: .24rem; color: var(--pale); font-size: .8rem; }
-.hero-feature-caption .link-arrow { color: var(--accent); font-size: 1.25rem; }
-.hero-feature:hover strong { text-decoration: underline; }
+.hero > div:only-child { grid-column: 1 / -1; }
+.hero > div:only-child h1 span { display: inline; }
 .section-head { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .5rem 1.25rem; margin-bottom: 23px; }
 .page-head p:not(.kicker) { color: var(--muted); font-size: 1.15rem; max-width: 42rem; }
 .page-head { padding-block: clamp(46px, 8vw, 100px) clamp(28px, 5vw, 63px); }
@@ -198,7 +192,6 @@ h3 { font-size: clamp(1.45rem, 2.4vw, 2.2rem); letter-spacing: -.04em; }
   .hero { grid-template-columns: minmax(0, 1fr); gap: clamp(28px, 5vw, 48px); padding-block: clamp(40px, 6vw, 62px); }
   .hero h1 { font-size: clamp(2.7rem, 8.6vw, 6.6rem); line-height: .98; letter-spacing: -.045em; }
   .hero h1 span { display: inline; }
-  .hero-feature { max-width: 640px; }
   .portrait { justify-self: start; width: min(100%, 320px); }
 }
 @media (max-height: 500px) and (orientation: landscape) {
