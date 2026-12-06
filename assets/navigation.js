@@ -1,27 +1,61 @@
-const mobileNavigation = matchMedia("(max-width: 760px)");
-document.documentElement.classList.add("menu-enabled");
+if (typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.showModal) {
+  const root = document.documentElement;
+  root.classList.add("menu-enabled");
+  let pressedBackdrop = false;
 
-document.addEventListener("click", (event) => {
-  const toggle = document.querySelector(".menu-toggle");
-  if (!toggle || !mobileNavigation.matches) return;
+  function closeDrawer(drawer) {
+    if (!drawer.open) return;
+    drawer.close();
+    root.classList.remove("drawer-open");
 
-  const expanded = toggle.getAttribute("aria-expanded") === "true";
-  if (event.target.closest(".menu-toggle")) {
-    toggle.setAttribute("aria-expanded", String(!expanded));
-  } else if (expanded && (!event.target.closest("#main-navigation") || event.target.closest("#main-navigation a"))) {
+    const toggle = document.querySelector(".menu-toggle");
     toggle.setAttribute("aria-expanded", "false");
+    const returnFocus = toggle.getClientRects().length ? toggle : document.querySelector(".nav .wordmark");
+    returnFocus.focus({ preventScroll: true });
   }
-});
 
-document.addEventListener("keydown", (event) => {
-  const toggle = document.querySelector('.menu-toggle[aria-expanded="true"]');
-  if (event.key !== "Escape" || !toggle || !mobileNavigation.matches) return;
+  document.addEventListener("pointerdown", (event) => {
+    pressedBackdrop = event.target.id === "site-drawer";
+  });
 
-  toggle.setAttribute("aria-expanded", "false");
-  toggle.focus();
-});
+  document.addEventListener("click", (event) => {
+    const drawer = document.querySelector("#site-drawer");
+    if (!drawer) return;
 
-mobileNavigation.addEventListener("change", () => {
-  const toggle = document.querySelector(".menu-toggle");
-  if (toggle) toggle.setAttribute("aria-expanded", "false");
-});
+    const toggle = event.target.closest(".menu-toggle");
+    if (toggle && !drawer.open) {
+      drawer.showModal();
+      pressedBackdrop = false;
+      drawer.scrollTop = 0;
+      drawer.querySelector(".drawer-close").focus({ preventScroll: true });
+      toggle.setAttribute("aria-expanded", "true");
+      root.classList.add("drawer-open");
+    } else if (event.target.closest("#site-drawer .drawer-close, #site-drawer a") ||
+        (event.target === drawer && pressedBackdrop)) {
+      closeDrawer(drawer);
+    }
+  });
+
+  document.addEventListener("cancel", (event) => {
+    if (event.target.id !== "site-drawer") return;
+    event.preventDefault();
+    closeDrawer(event.target);
+  }, true);
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Tab") return;
+    const drawer = document.querySelector("#site-drawer[open]");
+    if (!drawer) return;
+    const first = drawer.querySelector(".drawer-head a");
+    const last = drawer.querySelector(".drawer-links a:last-child");
+    if (document.activeElement !== (event.shiftKey ? first : last)) return;
+
+    event.preventDefault();
+    (event.shiftKey ? last : first).focus();
+  });
+
+  window.addEventListener("resize", () => {
+    const drawer = document.querySelector("#site-drawer[open]");
+    if (drawer && !document.querySelector(".menu-toggle").getClientRects().length) closeDrawer(drawer);
+  });
+}
